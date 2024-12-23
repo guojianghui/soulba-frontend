@@ -43,7 +43,6 @@
                   @click="toAddTeamPage"
                   type="primary"
                   id="createTeam"
-                  class="add-button"
       >创建队伍</van-button>
     </template>
   </van-nav-bar>

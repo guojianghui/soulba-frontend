@@ -17,7 +17,6 @@ import UserCardList from "../components/UserCardList.vue";
 
 const route = useRoute();
 const { tags } = route.query;
-
 const userList = ref([]);
 
 

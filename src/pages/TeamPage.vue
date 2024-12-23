@@ -11,11 +11,18 @@
         <van-icon name="search" size="25"
                   color="#579CE2"
                   id="searchTeamIcon"
-                  @click="toSearchTeamResultPage"/>
+                  @click="searchTeam"/>
       </div>
     </template>
   </van-search>
-  <van-tabs v-model:active="activeName" @change="onTabChange">
+    <van-button plain
+                v-if="!showTab"
+                block
+                @click="stopSearch"
+                type="primary"
+                id="stopSearch"
+    >停止搜索</van-button>
+  <van-tabs v-if="showTab" v-model:active="activeName" @change="onTabChange">
     <van-tab title="公开队伍" name="public" />
     <van-tab title="加密队伍" name="secret" />
   </van-tabs>
@@ -36,10 +43,10 @@ import {showFailToast, showSuccessToast} from "vant";
 import {useRouter} from "vue-router";
 
 const router = useRouter();
-
 const activeName = ref('public');
 const teamList = ref([]);
 const searchKeyText = ref('');
+const showTab = ref(true);
 
 /**
  * 标签页切换查询状态
@@ -48,10 +55,10 @@ const searchKeyText = ref('');
 const onTabChange = (name) => {
   // 公开队伍
   if(name === 'public') {
-    listTeam('', 0,[]);
+    listTeam('', 0);
   } else {
     // 加密队伍
-    listTeam('', 2,[]);
+    listTeam('', 2);
   }
 }
 
@@ -62,7 +69,6 @@ const onTabChange = (name) => {
  * @returns {Promise<void>}
  */
 const listTeam = async (val = '', status = 0) => {
-
   const res = await myAxios.get('/team/list', {
     params: {
       searchKeyText: val,
@@ -72,10 +78,6 @@ const listTeam = async (val = '', status = 0) => {
   });
   if (res?.code === 0 && res.data){
     teamList.value = res.data;
-    if(val === '') {
-    } else {
-      showSuccessToast('搜索队伍成功')
-    }
   } else {
     showFailToast('加载队伍失败，请刷新重试');
   }
@@ -87,19 +89,31 @@ onMounted(() => {
 });
 
 /**
- * 跳转搜索队伍结果页
+ * 根据关键词搜索队伍
  */
-const toSearchTeamResultPage = () => {
-  if(searchKeyText.value === '') {
-    showFailToast('请输入搜索词');
-    return;
+const searchTeam = async () => {
+  showTab.value = false;
+  const res = await myAxios.get('/team/list/search', {
+    params: {
+      searchKeyText: searchKeyText.value,
+    }
+  });
+  // @ts-ignore
+  if (res?.code === 0 && res.data){
+    teamList.value = res.data;
+    showSuccessToast('搜索队伍成功')
+  } else {
+    showFailToast('加载队伍失败，请刷新重试');
   }
-  router.push({
-    path: '/team/search/result',
-  })
-};
-</script>
+}
 
+/**
+ * 停止搜索
+ */
+const stopSearch = () => {
+  location.reload();
+}
+</script>
 
 <style scoped>
 #empty {
@@ -109,5 +123,10 @@ const toSearchTeamResultPage = () => {
 #searchTeamIcon {
   margin-top: 12px;
   padding-right: 3px;
+}
+#stopSearch {
+  font-size: 15px;
+  opacity: 78%;
+  --van-button-border-width: 2px;
 }
 </style>

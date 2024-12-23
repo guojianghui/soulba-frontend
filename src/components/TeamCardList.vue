@@ -19,12 +19,23 @@
           }}
         </van-tag>
         <van-tag mark type="primary"
-                 v-if="team.status !== 0"
+                 v-if="team.status === 2"
                  size="medium"
                  color="#7232dd"
                  style="margin-right: 8px;
                  margin-top: 8px"
                  id="showTeamStatusTwo">
+          {{// @ts-ignore
+        teamStatusEnum[team.status]
+          }}
+        </van-tag>
+        <van-tag mark type="primary"
+                 v-if="team.status === 1"
+                 size="medium"
+                 color="#EE0A25"
+                 style="margin-right: 8px;
+                 margin-top: 8px"
+                 id="privateTag">
           {{// @ts-ignore
         teamStatusEnum[team.status]
           }}
@@ -241,5 +252,9 @@ const doDisbandTeam = async (id: number) => {
 }
 #keywordsDisbandTeamFontSize {
   font-size: 20px;
+}
+#privateTag {
+  --van-tag-font-size: 13px;
+  opacity: 85%;
 }
 </style>

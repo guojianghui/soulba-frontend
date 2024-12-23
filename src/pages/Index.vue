@@ -1,5 +1,4 @@
 <template>
-
   <van-cell center title="最佳推荐模式" id="match">
     <template #right-icon>
       <van-switch v-model="isMatchMode" />
