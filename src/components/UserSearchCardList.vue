@@ -14,14 +14,15 @@
         </van-tag>
       </template>
       <template #footer>
-        <van-button type="primary" size="small">联系我</van-button>
         <van-button plain
                     size="small"
-                    icon="https://fastly.jsdelivr.net/npm/@vant/assets/user-active.png"
-                    @click="toAddTeamPage"
+                    @click="toDetailedUserPage"
                     type="primary"
-                    id="createTeam"
-        >创建队伍</van-button>
+                    id="contactMeButton"
+        >
+          <van-icon name="fire-o" color="#EE0A24" id="contactMeIcon"/>
+          了解我
+        </van-button>
       </template>
     </van-card>
   </div>
@@ -40,6 +41,12 @@ const props = withDefaults(defineProps<UserSearchCardListProps>(), {
   userSearchList: [] as UserType[],
 })
 
+/**
+ * 去详细用户页
+ */
+const toDetailedUserPage = () => {
+  // todo
+}
 </script>
 
 <style scoped>

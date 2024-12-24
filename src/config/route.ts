@@ -25,8 +25,6 @@ import TeamAddPage from "../pages/TeamAddPage.vue";
 // @ts-ignore
 import TeamUpdatePage from "../pages/TeamUpdatePage.vue";
 // @ts-ignore
-import TeamSearchResultPage from "../pages/TeamSearchResultPage.vue";
-// @ts-ignore
 import InitTagsPage from "../pages/InitTagsPage.vue";
 // @ts-ignore
 import UpdateTagsPage from "../pages/UpdateTagsPage.vue";
@@ -37,7 +35,6 @@ const routes = [
     { path: '/team', title: '与伙伴组队', component: Team },
     { path: '/team/add', title: '创建新队伍', component: TeamAddPage },
     { path: '/team/update', title: '更新我的队伍', component: TeamUpdatePage },
-    { path: '/team/search/result', title: '搜索到以下队伍', component: TeamSearchResultPage },
     { path: '/user', title: '我的个人信息', component: UserPage},
     { path: '/search', title: '搜伙伴：输入或选择标签', component: SearchPage},
     { path: '/user/list', title: '搜索到以下伙伴', component: SearchResultPage},

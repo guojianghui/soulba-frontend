@@ -4,7 +4,7 @@
       v-model="searchKeyText"
       show-action
       shape="round"
-      placeholder="输入关键词搜索队伍"
+      placeholder="通过队名查找相似队伍"
   >
     <template #action>
       <div>
@@ -21,7 +21,7 @@
                 @click="stopSearch"
                 type="primary"
                 id="stopSearch"
-    >停止搜索</van-button>
+    >停止查找</van-button>
   <van-tabs v-if="showTab" v-model:active="activeName" @change="onTabChange">
     <van-tab title="公开队伍" name="public" />
     <van-tab title="加密队伍" name="secret" />
@@ -33,7 +33,7 @@
              description="页面加载中 请稍候..."/>
   <van-empty id="empty"
              v-if="!showTeamCard"
-             description="抱歉！无搜索结果"/>
+             description="抱歉！无结果"/>
   </div>
 </template>
 
@@ -108,7 +108,7 @@ const searchTeam = async () => {
     showSuccessToast('搜索队伍成功')
   } else {
     showTeamCard.value = false;
-    showToast('很遗憾！这个关键词没有相应队伍');
+    showToast('很遗憾！没有相似队名的队伍');
   }
 }
 

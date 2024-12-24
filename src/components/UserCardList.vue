@@ -48,7 +48,7 @@ const props = withDefaults(defineProps<UserCardListProps>(), {
  * 去详细用户页
  */
 const toDetailedUserPage = () => {
-
+  // todo
 }
 
 </script>
