@@ -1,5 +1,4 @@
 <template>
-
   <van-skeleton title avatar :row="3"
                 :loading="props.userLoading"
                 v-for="user in props.userList">
@@ -16,11 +15,18 @@
       </van-tag>
     </template>
     <template #footer>
-      <van-button type="primary" size="small">联系我</van-button>
+      <van-button plain
+                  size="small"
+                  @click="toDetailedUserPage"
+                  type="primary"
+                  id="contactMeButton"
+      >
+        <van-icon name="fire-o" color="#EE0A24" id="contactMeIcon"/>
+        了解我
+      </van-button>
     </template>
   </van-card>
   </van-skeleton>
-
 </template>
 
 <script setup lang="ts">
@@ -38,10 +44,22 @@ const props = withDefaults(defineProps<UserCardListProps>(), {
   userList: [] as UserType[],
 })
 
+/**
+ * 去详细用户页
+ */
+const toDetailedUserPage = () => {
+
+}
+
 </script>
 
 <style scoped>
 #userCard {
   --van-card-thumb-radius: 50%;
+}
+#contactMeButton {
+  font-size: 15px;
+  opacity: 78%;
+  --van-button-border-width: 1.5px;
 }
 </style>

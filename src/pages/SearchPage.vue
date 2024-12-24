@@ -1,14 +1,19 @@
 <template>
-  <form action="/">
-    <van-search
-        v-model="searchText"
-        show-action
-        shape="round"
-        placeholder="输入关键词搜伙伴"
-        @search="onSearch"
-        @cancel="onCancel"
-    />
-  </form>
+  <van-search
+      v-model="searchText"
+      show-action
+      shape="round"
+      placeholder="输入关键词搜索伙伴"
+  >
+    <template #action>
+      <div>
+        <van-icon name="search" size="25"
+                  color="#579CE2"
+                  id="searchUserIcon"
+                  @click="doSearchResult"/>
+      </div>
+    </template>
+  </van-search>
   <van-divider>
     <van-highlight :keywords="keywordsOne"
                    :source-string="textOne"
@@ -31,10 +36,6 @@
       v-model:main-active-index="activeIndex"
       :items="tagList"
   />
-  <div style="padding: 12px">
-    <van-button round block type="primary" @click="doSearchResult">搜索</van-button>
-  </div>
-
 </template>
 
 
@@ -214,5 +215,9 @@ const doSearchResult = () => {
 }
 #keywordsSelectTagsFontSize {
   font-size: 16px;
+}
+#searchUserIcon {
+  margin-top: 12px;
+  padding-right: 3px;
 }
 </style>

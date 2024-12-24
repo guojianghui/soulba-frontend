@@ -5,7 +5,8 @@
       || route.path === '/user'
       || route.path === '/'
       || route.path === '/user/login'
-      || route.path === '/user/register')"
+      || route.path === '/user/register'
+      || route.path === '/user/list')"
       @click-left="onClickLeft"
 
       id="title">
@@ -44,6 +45,13 @@
                   type="primary"
                   id="createTeam"
       >创建队伍</van-button>
+      <van-button plain
+                  v-if="(route.path === '/user/list')"
+                  size="small"
+                  @click="stopSearchUser"
+                  type="primary"
+                  id="createTeam"
+      >返回</van-button>
     </template>
   </van-nav-bar>
   <div id="content">
@@ -94,6 +102,10 @@ const onClickLeft = () => {
 
 const onSearchUser = () => {
   router.push('/search');
+}
+
+const stopSearchUser = () => {
+  router.back();
 }
 
 </script>

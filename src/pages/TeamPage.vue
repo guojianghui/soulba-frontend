@@ -27,10 +27,13 @@
     <van-tab title="加密队伍" name="secret" />
   </van-tabs>
   <div style="margin-bottom: 5px"/>
-  <team-card-list :teamList="teamList"/>
+  <team-card-list :teamList="teamList" v-if="showTeamCard"/>
   <van-empty id="empty"
              v-if="teamList?.length < 1"
              description="页面加载中 请稍候..."/>
+  <van-empty id="empty"
+             v-if="!showTeamCard"
+             description="抱歉！无搜索结果"/>
   </div>
 </template>
 
@@ -39,7 +42,7 @@
 import TeamCardList from "../components/TeamCardList.vue";
 import {onMounted, ref} from "vue";
 import myAxios from "../plugins/myAxios.ts";
-import {showFailToast, showSuccessToast} from "vant";
+import {showFailToast, showSuccessToast, showToast} from "vant";
 import {useRouter} from "vue-router";
 
 const router = useRouter();
@@ -47,7 +50,7 @@ const activeName = ref('public');
 const teamList = ref([]);
 const searchKeyText = ref('');
 const showTab = ref(true);
-
+const showTeamCard = ref(true);
 /**
  * 标签页切换查询状态
  * @param name
@@ -76,6 +79,7 @@ const listTeam = async (val = '', status = 0) => {
       status: status,
     }
   });
+  // @ts-ignore
   if (res?.code === 0 && res.data){
     teamList.value = res.data;
   } else {
@@ -103,7 +107,8 @@ const searchTeam = async () => {
     teamList.value = res.data;
     showSuccessToast('搜索队伍成功')
   } else {
-    showFailToast('加载队伍失败，请刷新重试');
+    showTeamCard.value = false;
+    showToast('很遗憾！这个关键词没有相应队伍');
   }
 }
 
@@ -125,7 +130,7 @@ const stopSearch = () => {
   padding-right: 3px;
 }
 #stopSearch {
-  font-size: 15px;
+  font-size: 17px;
   opacity: 78%;
   --van-button-border-width: 2px;
 }
