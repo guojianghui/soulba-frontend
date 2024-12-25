@@ -10,9 +10,10 @@
 import TeamCardList from "../components/TeamCardList.vue";
 import {onMounted, ref} from "vue";
 import myAxios from "../plugins/myAxios.ts";
-import {showFailToast} from "vant";
 
 const teamList = ref([]);
+
+
 
 /**
  * 搜索队伍
@@ -29,9 +30,7 @@ const listTeam = async (val = '') => {
   // @ts-ignore
   if (res?.code === 0 && res.data){
     teamList.value = res.data;
-  } else {
-    showFailToast('我领导的队伍展示失败，请刷新重试');
-  }
+  } else {}
 };
 
 // 页面加载时触发一次 加载队伍数据

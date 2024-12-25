@@ -4,8 +4,8 @@
                 v-for="user in props.userList">
   <van-card
       :tag="user.gender === 0 ? '男' : '女'"
+      :title="user.username"
       :desc="user.profile"
-      :title="`${user.username} (星球编号:${user.planetCode})`"
       :thumb="user.avatarUrl"
       id="userCard"
   >
@@ -17,7 +17,7 @@
     <template #footer>
       <van-button plain
                   size="small"
-                  @click="toDetailedUserPage"
+                  @click="popUpDetailedUserInfo(user)"
                   type="primary"
                   id="contactMeButton"
       >
@@ -32,12 +32,17 @@
 <script setup lang="ts">
 
 import { UserType } from "../models/user";
+import {ref} from "vue";
 
 interface UserCardListProps {
   userLoading: boolean;
   userList: UserType[];
 }
 
+const show = ref(false);
+
+const showPopUp = ref(false);
+const emit = defineEmits(['popUp','popUser'])
 const props = withDefaults(defineProps<UserCardListProps>(), {
   userLoading: true,
   // @ts-ignore
@@ -45,12 +50,14 @@ const props = withDefaults(defineProps<UserCardListProps>(), {
 })
 
 /**
- * 去详细用户页
+ * 弹出详细伙伴信息
  */
-const toDetailedUserPage = () => {
-  // todo
+const popUpDetailedUserInfo = (user) => {
+  showPopUp.value = true;
+  emit('popUp', showPopUp.value)
+  emit('popUser', user)
+  showPopUp.value = false;
 }
-
 </script>
 
 <style scoped>
@@ -61,5 +68,9 @@ const toDetailedUserPage = () => {
   font-size: 15px;
   opacity: 78%;
   --van-button-border-width: 1.5px;
+  margin-top: 10px;
+}
+#contactMeIcon {
+  font-size: 15px;
 }
 </style>

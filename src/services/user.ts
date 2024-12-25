@@ -11,7 +11,8 @@ export const getCurrentUser = async () => {
     const res = await myAxios.get('/user/current');
     // @ts-ignore
     if(res.code === 0){
-        // setCurrentUserState(res.data);//将获取的当前登录信息 存入前端缓存
+        //将获取的当前登录信息 存入前端缓存
+        // setCurrentUserState(res.data);
         return res.data;
     }
     return null;

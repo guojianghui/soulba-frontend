@@ -7,9 +7,68 @@
   <van-highlight :keywords="keywords" :source-string="text"
                  v-if="!isMatchMode"
                  id="keywordsMatchModeFontSize"/>
-  <user-card-list :userList="userList" :userLoading="userLoading"/>
+  <user-card-list @popUp="popUp" @pop-user = "popUser" :userList="userList" :userLoading="userLoading" />
   <van-empty id="empty" v-if="!userList || userList.length < 1"
              image-size = 270px description="页面加载中 请稍候..."/>
+  <!-- 底部弹出 -->
+  <van-popup
+      v-model:show="showPopUpIndex"
+      @open="listUserTeam(showUser.id)"
+      position="bottom"
+      @close="activeNamesToNull"
+      round
+      destroy-on-close="true"
+  >
+    <van-card
+        :tag="showUser.gender === 0 ? '男' : '女'"
+        :title="`Ta的昵称: ${showUser.username} `"
+        :thumb="showUser.avatarUrl"
+        id="userCard"
+    >
+      <template #tags>
+        <van-tag round type="primary" size="medium" v-for="tag in showUser.tags" style="margin-right: 8px; margin-top: 8px">
+          {{tag}}
+        </van-tag>
+      </template>
+    </van-card>
+    <van-collapse v-model="activeNames" accordion v-if="showPopUpIndex">
+      <van-collapse-item name="1">
+        <template #title>
+          <div><van-icon name="description-o" /> 个性签名：</div>
+        </template>
+        <van-highlight :keywords="showUser.profile" :source-string="showUser.profile" id="userPopShow"/>
+        <van-highlight v-if="!showUser.profile" :keywords="'这个人很懒，还没有介绍自己'" :source-string="'这个人很懒，还没有介绍自己'" id="userPopShow"/>
+      </van-collapse-item>
+      <van-collapse-item name="2">
+        <template #title>
+          <div><van-icon name="phone-o" /> 联系方式：</div>
+        </template>
+        <van-highlight :keywords="showUser.phone" :source-string="showUser.phone" id="userPopShow"/>
+        <van-highlight v-if="!showUser.phone" :keywords="'Ta未提供联系方式'" :source-string="'Ta未提供联系方式'" id="userPopShow"/>
+      </van-collapse-item>
+      <van-collapse-item name="3">
+        <template #title>
+          <div><van-icon name="envelop-o" /> 邮箱：</div>
+        </template>
+        <van-highlight :keywords="showUser.email" :source-string="showUser.email" id="userPopShow"/>
+        <van-highlight v-if="!showUser.email" :keywords="'Ta未展示自己的邮箱'" :source-string="'Ta未展示自己的邮箱'" id="userPopShow"/>
+      </van-collapse-item>
+      <van-collapse-item name="4">
+        <template #title>
+          <div><van-icon name="contact-o" /> 星球编号：</div>
+        </template>
+        <van-highlight :keywords="showUser.planetCode" :source-string="showUser.planetCode ?? 'Ta还没有星球编号'" id="userPopShow"/>
+        <van-highlight v-if="!showUser.planetCode" :keywords="'Ta还没有星球编号'" :source-string="'Ta还没有星球编号'" id="userPopShow"/>
+      </van-collapse-item>
+      <van-collapse-item name="5">
+        <template #title>
+          <div><van-icon name="flag-o" /> Ta 加入的队伍：</div>
+        </template>
+        <team-card-list :teamList="userJoinTeamList" />
+        <van-highlight v-if="userJoinTeamList.length < 1" :keywords="'Ta 还没有加入队伍'" :source-string="'Ta 还没有加入队伍'" id="userPopShow" />
+      </van-collapse-item>
+    </van-collapse>
+  </van-popup>
 </template>
 
 
@@ -20,6 +79,7 @@ import myAxios from "../plugins/myAxios.ts";
 import {showSuccessToast, showToast} from "vant";
 import {showFailToast} from "vant";
 import UserCardList from "../components/UserCardList.vue";
+import TeamCardList from "../components/TeamCardList.vue";
 
 // 匹配模式变量
 const isMatchMode = ref<boolean>(false);
@@ -28,6 +88,29 @@ const userList = ref([]);
 const userLoading = ref<boolean>(true);
 const keywords = '默认推荐模式';
 const text = '默认推荐模式';
+
+// 弹窗传值
+const showPopUpIndex = ref();
+const showUser = ref();
+const popUp=(data:any)=>{
+  showPopUpIndex.value = data;
+}
+const popUser = (dataTwo:any) => {
+  showUser.value = dataTwo;
+  if(showUser.value.profile === null) {
+    showUser.value.profile = '';
+  }
+  if(showUser.value.phone === null) {
+    showUser.value.phone = '';
+  }
+  if(showUser.value.email === null) {
+    showUser.value.email = '';
+  }
+}
+
+// 用户加入的队伍列表
+const userJoinTeamList = ref();
+const activeNames = ref<string>();
 
 /**
  * 加载数据
@@ -90,6 +173,25 @@ watchEffect(() => {
   loadData();
 })
 
+/**
+ * 搜索用户加入的队伍
+ * @returns {Promise<void>}
+ */
+const listUserTeam = async (userId) => {
+  const res = await myAxios.get('/team/list/user/join', {
+    params: {
+      userId: userId,
+      pageNum: 1,
+    },
+  });
+  // @ts-ignore
+  if (res?.code === 0 && res.data){
+    userJoinTeamList.value = res.data;
+  } else {
+    showFailToast('我加入的队伍展示失败，请刷新重试');
+  }
+};
+
 // const mockUser = [
 //   {
 //   id: 10,
@@ -120,7 +222,9 @@ watchEffect(() => {
 //     createTime: new Date(),
 //   },
 // ]
-
+const activeNamesToNull = () => {
+  activeNames.value = '';
+}
 </script>
 <style scoped>
 #empty {
@@ -136,5 +240,9 @@ watchEffect(() => {
   font-size: 17px;
   text-align: center;
   margin-top: 8px;
+}
+#userPopShow {
+  font-size: 15px;
+  --van-highlight-tag-color: #1a1a1a;
 }
 </style>

@@ -6,7 +6,7 @@ import {UserType} from "./user";
 export type TeamType = {
     id: number;
     name: string;
-    description: string;
+    description?: string;
     expireTime?: Date;
     maxNum: number;
     passWord?: string;

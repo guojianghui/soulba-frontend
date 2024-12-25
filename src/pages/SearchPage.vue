@@ -43,7 +43,6 @@
 
 import { ref } from 'vue';
 import {useRouter} from "vue-router";
-import {showToast} from "vant";
 
 const searchText = ref('');
 
@@ -52,23 +51,24 @@ const textOne = '已选标签';
 const textTwo = '选择标签'
 const keywordsOne = '已选标签';
 const keywordsTwo = '选择标签';
-/**
- * 搜素过滤
- */
-const onSearch = () => {
-  tagList.value = originTagList.map(parentTag => {
-    const tempChildren = [...parentTag.children];
-    const tempParentTag = {...parentTag};
-    tempParentTag.children = tempChildren.filter(item => item.text.includes(searchText.value));
-    return tempParentTag;
-  });
-};
 
-const onCancel = () => {
-  searchText.value == '';
-  tagList.value = originTagList;
-  showToast('已清空搜索词')
-};
+// /**
+//  * 搜素过滤
+//  */
+// const onSearch = () => {
+//   tagList.value = originTagList.map(parentTag => {
+//     const tempChildren = [...parentTag.children];
+//     const tempParentTag = {...parentTag};
+//     tempParentTag.children = tempChildren.filter(item => item.text.includes(searchText.value));
+//     return tempParentTag;
+//   });
+// };
+//
+// const onCancel = () => {
+//   searchText.value == '';
+//   tagList.value = originTagList;
+//   showToast('已清空搜索词')
+// };
 
 //已选中的标签
 const activeIds = ref([]);//默认不选中
@@ -182,6 +182,7 @@ const originTagList = [
 let tagList = ref(originTagList);
 
 //删除标签
+// @ts-ignore
 const doClose = (tag) => {
   activeIds.value = activeIds.value.filter(item => {
     return item !== tag;
@@ -196,7 +197,8 @@ const doSearchResult = () => {
   router.push({
     path: '/user/list',
     query: {
-      tags: activeIds.value
+      tags: activeIds.value,
+      searchText: searchText.value
     }
   })
 }

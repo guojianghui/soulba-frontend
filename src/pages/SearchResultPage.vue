@@ -14,14 +14,15 @@ import {showFailToast} from "vant";
 import UserSearchCardList from "../components/UserSearchCardList.vue";
 
 const route = useRoute();
-const { tags } = route.query;
+const { tags,searchText } = route.query;
 const userSearchList = ref([]);
 const flag = ref(true);
 
 onMounted( async () =>{
-  const userListData = await myAxios.get('/user/search/tags',{
+  const userListData = await myAxios.get('/user/search',{
     params: {
-      tagNameList: tags
+      tagNameList: tags,
+      searchText: searchText
     },
     paramsSerializer: {
       serialize: params => qs.stringify(params, { indices: false}),

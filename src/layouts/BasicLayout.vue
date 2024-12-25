@@ -38,9 +38,9 @@
               || route.path.includes('/user/register')
               || route.path.includes('/user/select/tag'))" name="search" size="25" @click="onSearchUser"/>
       <van-button plain
-                  v-if="(route.path === '/team')"
+                  v-if="(route.path === '/team') || (route.path === '/user/team/lead') || (route.path === '/user/team/join')"
                   size="small"
-                  icon="https://fastly.jsdelivr.net/npm/@vant/assets/user-active.png"
+                  icon="flag-o"
                   @click="toAddTeamPage"
                   type="primary"
                   id="createTeam"

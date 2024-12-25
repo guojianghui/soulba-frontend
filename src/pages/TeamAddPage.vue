@@ -53,7 +53,7 @@
           </template>
         </van-field>
         <van-field
-            v-if="addTeamData.status === '2'"
+            v-if="addTeamData.status === 2"
             v-model="addTeamData.password"
             type="password"
             required
@@ -104,6 +104,7 @@ const minDate = new Date();
 const showPicker = ref(false);
 const result = ref();
 const pickerValue = ref([]);
+// @ts-ignore
 const onConfirm = ({ selectedValues }) => {
   result.value = selectedValues.join('/');
   initFormData.expireTime = selectedValues.join("-");
@@ -135,13 +136,12 @@ const doAddTeam = async () => {
     expireTime: moment(initFormData.expireTime).format("YYYY-MM-DD"),
   }
   const res = await myAxios.post("/team/add", postData)
+  // @ts-ignore
   if(res?.code === 0 && res.data) {
     showSuccessToast('创建队伍成功');
-    router.push({
-      path: '/team',
-      replace: true,
-    })
+    router.back();
   } else {
+    // @ts-ignore
     showFailToast('创建队伍失败' + (res.description ? `${res.description}` : ''));
   }
 }

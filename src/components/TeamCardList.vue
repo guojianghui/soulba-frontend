@@ -107,7 +107,6 @@ import {useRouter} from "vue-router";
 import moment from "moment/moment";
 
 interface TeamCardListProps {
-  teamLoading: boolean;
   teamList: TeamType[];
 }
 
@@ -120,7 +119,6 @@ const textDisband = '请确定解散队伍'
 const keywordsDisband = '请确定解散队伍'
 
 const props = withDefaults(defineProps<TeamCardListProps>(), {
-  teamLoading: true,
   // @ts-ignore
   teamList: [] as TeamType[],
 })

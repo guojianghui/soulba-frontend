@@ -10,6 +10,18 @@
           :rules="[{ required: true, message: '请填写账号' }]"
       />
       <van-field
+          v-model="newUserData.username"
+          name="username"
+          label="昵称"
+          placeholder="给自己取个好听的名字吧"
+      />
+      <van-field
+          v-model="newUserData.profile"
+          name="profile"
+          label="个性签名"
+          placeholder="介绍一下你自己"
+      />
+      <van-field
           v-model="newUserData.planetCode"
           name="planetCode"
           required
@@ -61,6 +73,8 @@ const router = useRouter();
 // 新用户默认值
 const initNewUser = {
   "userAccount": "",
+  "username": "",
+  "profile": "",
   "planetCode": "",
   "userPassword": "",
   "checkPassword": "",
@@ -78,6 +92,7 @@ const doUserRegister = async () => {
     ...newUserData.value,
   }
   const res = await myAxios.post("/user/register", postData);
+  // @ts-ignore
   if(res?.code === 0) {
     showSuccessToast('注册成功');
     router.push({
@@ -85,6 +100,7 @@ const doUserRegister = async () => {
       replace: true,
     })
   } else {
+    // @ts-ignore
     showFailToast('注册失败' + (res.description ? `${res.description}` : ''));
   }
 }

@@ -39,7 +39,7 @@
       取消
     </van-button>
     <van-button round block type="primary" @click="doUpdateMyTag">
-      更新
+      更新标签
     </van-button>
   </div>
 </template>

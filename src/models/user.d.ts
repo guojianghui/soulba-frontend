@@ -8,11 +8,11 @@ export type UserType = {
     avatarUrl?: string;
     gender: number;
     profile?: string;
-    phone: string;
-    email: string;
+    phone?: string;
+    email?: string;
     userStatus: number;
     userRole: number;
     planetCode: string;
-    tags: string[];
+    tags?: string[];
     createTime: Date;
 };

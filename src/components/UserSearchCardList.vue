@@ -3,7 +3,6 @@
     <van-card
         v-for="user in props.userSearchList"
         :tag="user.gender === 0 ? '男' : '女'"
-        :desc="user.profile"
         :title="`${user.username} (星球编号:${user.planetCode})`"
         :thumb="user.avatarUrl"
         id="userSearchCard"

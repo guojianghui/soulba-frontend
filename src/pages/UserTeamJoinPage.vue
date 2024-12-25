@@ -4,7 +4,6 @@
   <van-empty id="empty" v-if="teamList?.length < 1" description="你还没有加入队伍喔"/>
 </div>
 </template>
-
 <script setup lang="ts">
 
 import {useRouter} from "vue-router";
@@ -28,6 +27,7 @@ const listTeam = async (val = '') => {
       pageNum: 1,
     },
   });
+  // @ts-ignore
   if (res?.code === 0 && res.data){
     teamList.value = res.data;
   } else {

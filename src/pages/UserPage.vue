@@ -1,9 +1,18 @@
 <template>
   <template v-if="user">
-  <van-cell title="我的昵称" :value="user?.username" />
+  <van-cell title="我的昵称">
+    <van-highlight :keywords="user.username" :source-string="user.username" id="userInfoShow"/>
+  </van-cell>
   <van-cell title="我的头像">
     <img style="height: 80px;border-radius: 50%" :src="user.avatarUrl" v-if="user.avatarUrl"/>
     <img style="height: 80px;border-radius: 50%" src="../assets/cuteXiaBa.jpg" v-if="!user.avatarUrl"/>
+  </van-cell>
+  <van-cell title="个性签名" v-if="user.profile">
+    <van-text-ellipsis :content="user.profile"
+                       rows="1"
+                       expand-text="展开"
+                       collapse-text="收起"
+                       id="userProfile"/>
   </van-cell>
     <van-highlight v-if="user?.tags" :keywords="keywordsTags" :source-string="textTags" id="keywordsTagsFontSize" @click="toUpdateTagsPage"/>
     <van-highlight v-if="!user?.tags" :keywords="keywordsTagsTwo" :source-string="textTagsTwo" id="keywordsTagsFontSize" @click="toInitTagsPage"/>
@@ -63,10 +72,10 @@ const keywordsTagsTwo = '还没有标签？点击这里！';
 const textLogout = '请确认登出'
 const keywordsLogout = '请确认登出'
 
-
 onMounted(async () => {
   user.value = await getCurrentUser();
   user.value.tags = JSON.parse(user.value.tags);
+  console.log(user.value.profile);
   if(!user.value) {
     router.push({
       path: '/user/login',
@@ -124,5 +133,15 @@ const toUpdateTagsPage = () => {
   font-size: 18px;
   margin-top: 5px;
   opacity: 70%;
+}
+#userInfoShow {
+  font-size: 14px;
+  --van-highlight-tag-color: #1a1a1a;
+  opacity: 80%;
+}
+#userProfile {
+  font-size: 14px;
+  color: #1a1a1a;
+  opacity: 80%;
 }
 </style>
