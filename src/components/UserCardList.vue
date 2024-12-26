@@ -10,7 +10,7 @@
       id="userCard"
   >
     <template #tags>
-      <van-tag round type="primary" size="medium" v-for="tag in user.tags" style="margin-right: 8px; margin-top: 8px">
+      <van-tag round type="primary" size="medium" v-for="tag in user.tags" style="margin-right: 8px; margin-top: 7px;margin-bottom: 7px">
         {{tag}}
       </van-tag>
     </template>
@@ -39,8 +39,6 @@ interface UserCardListProps {
   userList: UserType[];
 }
 
-const show = ref(false);
-
 const showPopUp = ref(false);
 const emit = defineEmits(['popUp','popUser'])
 const props = withDefaults(defineProps<UserCardListProps>(), {
@@ -68,7 +66,7 @@ const popUpDetailedUserInfo = (user) => {
   font-size: 15px;
   opacity: 78%;
   --van-button-border-width: 1.5px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 #contactMeIcon {
   font-size: 15px;

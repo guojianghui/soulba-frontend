@@ -11,9 +11,8 @@
                  v-if="team.status === 0"
                  size="medium"
                  color="#1889f9"
-                 style="margin-right: 8px;
-                 margin-top: 8px"
-                 id="showTeamStatus">
+                 style="margin-right: 8px;"
+                 id="publicTag">
           {{// @ts-ignore
             teamStatusEnum[team.status]
           }}
@@ -22,9 +21,8 @@
                  v-if="team.status === 2"
                  size="medium"
                  color="#7232dd"
-                 style="margin-right: 8px;
-                 margin-top: 8px"
-                 id="showTeamStatusTwo">
+                 style="margin-right: 8px;"
+                 id="secretTag">
           {{// @ts-ignore
         teamStatusEnum[team.status]
           }}
@@ -33,8 +31,7 @@
                  v-if="team.status === 1"
                  size="medium"
                  color="#EE0A25"
-                 style="margin-right: 8px;
-                 margin-top: 8px"
+                 style="margin-right: 8px;"
                  id="privateTag">
           {{// @ts-ignore
         teamStatusEnum[team.status]
@@ -48,14 +45,9 @@
               `队伍人数：${team.hasJoinNum}/${team.maxNum}`
             }}
           </div>
-          <div v-if="team.expireTime">
+          <div>
             {{
               `过期时间：${moment(team.expireTime).format("YYYY-MM-DD")}`
-            }}
-          </div>
-          <div v-if="!team.expireTime">
-            {{
-              `过期时间：永久`
             }}
           </div>
           <div>
@@ -67,16 +59,16 @@
       </template>
       <template #footer>
         <van-button v-if="!team.hasJoin && team.userId !== currentUser?.id" round type="success" size="small"
-                    @click="preJoinTeam(team)">加入队伍
+                    @click="preJoinTeam(team)" class="operateTeamButton">加入队伍
         </van-button>
         <van-button v-if="team.userId === currentUser?.id" round type="primary" size="small"
-                    @click="toUpdateTeamPage(team.id)">更新队伍
+                    @click="toUpdateTeamPage(team.id)" class="operateTeamButton">更新队伍
         </van-button>
         <van-button v-if="team.hasJoin" round type="primary" size="small"
-                    @click="doQuitTeam(team.id)">退出队伍
+                    @click="doQuitTeam(team.id)" class="operateTeamButton">退出队伍
         </van-button>
         <van-button v-if="team.userId === currentUser?.id" round type="danger" size="small"
-                    @click="preDisbandTeam(team.id)" class="disbandTeam">解散队伍
+                    @click="preDisbandTeam(team.id)" id="disbandTeamButton" class="operateTeamButton">解散队伍
         </van-button>
       </template>
     </van-card>
@@ -241,18 +233,27 @@ const doDisbandTeam = async (id: number) => {
   height: 128px;
   object-fit: unset;
 }
-#showTeamStatus {
+#publicTag {
+  margin-top: 7px;
+  margin-bottom: 7px;
   --van-tag-font-size: 13px;
 }
-#showTeamStatusTwo {
+#secretTag {
+  margin-top: 7px;
+  margin-bottom: 7px;
   --van-tag-font-size: 13px;
   opacity: 90%;
+}
+#privateTag {
+  margin-top: 7px;
+  margin-bottom: 7px;
+  --van-tag-font-size: 13px;
+  opacity: 85%;
 }
 #keywordsDisbandTeamFontSize {
   font-size: 20px;
 }
-#privateTag {
-  --van-tag-font-size: 13px;
-  opacity: 85%;
+#disbandTeamButton {
+  opacity: 78%;
 }
 </style>

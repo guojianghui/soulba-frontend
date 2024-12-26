@@ -177,7 +177,7 @@ watchEffect(() => {
  * 搜索用户加入的队伍
  * @returns {Promise<void>}
  */
-const listUserTeam = async (userId) => {
+const listUserTeam = async (userId: number) => {
   const res = await myAxios.get('/team/list/user/join', {
     params: {
       userId: userId,
