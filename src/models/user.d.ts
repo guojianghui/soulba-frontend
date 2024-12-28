@@ -2,7 +2,7 @@
  * 用户类
  */
 export type UserType = {
-    userId: number;
+    id: number;
     username: string;
     userAccount: string;
     avatarUrl?: string;

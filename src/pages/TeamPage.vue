@@ -27,7 +27,7 @@
     <van-tab title="加密队伍" name="secret" />
   </van-tabs>
   <div style="margin-bottom: 5px"/>
-  <team-card-list :teamList="teamList" v-if="showTeamCard"/>
+  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" @popTeamHasJoinNum="popTeamHasJoinNum" :teamList="teamList" v-if="showTeamCard"/>
   <van-empty id="empty"
              v-if="teamList?.length < 1"
              description="页面加载中 请稍候..."/>
@@ -35,6 +35,30 @@
              v-if="!showTeamCard"
              description="抱歉！无结果"/>
   </div>
+  <!-- 顶部弹出队伍成员 -->
+  <van-popup
+      v-model:show="showPopUpUserTeamJoinFlag"
+      @open="viewTeamUser(viewTeamId)"
+      position="top"
+      round
+      destroy-on-close="true"
+      id="closeMemberList"
+  >
+    <van-button plain
+                block
+                @click="closeMemberList"
+                type="primary"
+                id="closeMemberList"
+    >关闭成员列表</van-button>
+    <user-card-list :userList="viewTeamUserList" :userLoading="userLoading"/>
+    <van-button plain
+                block
+                @click="closeMemberList"
+                type="primary"
+                id="closeMemberList"
+                v-if="teamHasJoinNum > 5"
+    >关闭成员列表</van-button>
+  </van-popup>
 </template>
 
 <script setup lang="ts">
@@ -44,13 +68,33 @@ import {onMounted, ref} from "vue";
 import myAxios from "../plugins/myAxios.ts";
 import {showFailToast, showSuccessToast, showToast} from "vant";
 import {useRouter} from "vue-router";
+import UserCardList from "../components/UserCardList.vue";
 
+// @ts-ignore
 const router = useRouter();
 const activeName = ref('public');
 const teamList = ref([]);
 const searchKeyText = ref('');
 const showTab = ref(true);
 const showTeamCard = ref(true);
+
+const userLoading = ref<boolean>(true);
+// 弹窗传值
+const showPopUpUserTeamJoinFlag = ref();
+const viewTeamId = ref();
+const teamHasJoinNum = ref();
+const popUpFlag=(data:any) => {
+  showPopUpUserTeamJoinFlag.value = data;
+}
+const popTeamId = (dataTwo:any) => {
+  viewTeamId.value = dataTwo;
+}
+const popTeamHasJoinNum = (dataThree:any) => {
+  teamHasJoinNum.value = dataThree;
+}
+
+const viewTeamUserList = ref([]);
+
 /**
  * 标签页切换查询状态
  * @param name
@@ -63,6 +107,11 @@ const onTabChange = (name) => {
     // 加密队伍
     listTeam('', 2);
   }
+}
+
+// 关闭队伍成员列表弹窗
+const closeMemberList = () => {
+  showPopUpUserTeamJoinFlag.value = false;
 }
 
 /**
@@ -118,6 +167,38 @@ const searchTeam = async () => {
 const stopSearch = () => {
   location.reload();
 }
+
+/**
+ * 展示队伍成员
+ * @param viewTeamId
+ */
+const viewTeamUser = async (viewTeamId: number) => {
+  userLoading.value = true;
+  let userListData;
+  userListData = await myAxios.get('/user/team/members', {
+    params: {
+      viewTeamId: viewTeamId,
+    },
+  })
+      .then(function (response) {
+        console.log('/user/match succeed',response);
+        return response?.data;
+      })
+      .catch(function (error) {
+        console.log('/user/match error',error);
+        showFailToast('展示队伍成员伙伴失败');
+      });
+  // @ts-ignore
+  if (userListData){
+    userListData.forEach(user => {
+      if (user.tags){
+        user.tags = JSON.parse(user.tags);
+      }
+    })
+    viewTeamUserList.value = userListData;
+  }
+  userLoading.value = false;
+}
 </script>
 
 <style scoped>
@@ -133,5 +214,10 @@ const stopSearch = () => {
   font-size: 17px;
   opacity: 78%;
   --van-button-border-width: 2px;
+}
+#closeMemberList {
+  font-size: 20px;
+  color: #f03f53;
+  --van-button-border-width: 1.5px;
 }
 </style>

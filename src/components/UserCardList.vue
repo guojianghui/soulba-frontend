@@ -20,9 +20,19 @@
                   @click="popUpDetailedUserInfo(user)"
                   type="primary"
                   id="contactMeButton"
+                  v-if="user.id !== currentUser.id"
       >
         <van-icon name="fire-o" color="#EE0A24" id="contactMeIcon"/>
         了解我
+      </van-button>
+      <van-button plain
+                  round
+                  size="small"
+                  type="success"
+                  id="myselfButton"
+                  v-if="user.id === currentUser.id"
+      >
+        这个人是你自己
       </van-button>
     </template>
   </van-card>
@@ -32,21 +42,32 @@
 <script setup lang="ts">
 
 import { UserType } from "../models/user";
-import {ref} from "vue";
+import {onMounted, ref} from "vue";
+import {getCurrentUser} from "../services/user.ts";
 
 interface UserCardListProps {
   userLoading: boolean;
   userList: UserType[];
 }
 
-const showPopUp = ref(false);
-const emit = defineEmits(['popUp','popUser'])
 const props = withDefaults(defineProps<UserCardListProps>(), {
   userLoading: true,
   // @ts-ignore
   userList: [] as UserType[],
 })
 
+// 当前登录用户
+const currentUser = ref();
+
+// 获取当前用户
+onMounted (async () => {
+  currentUser.value = await getCurrentUser();
+})
+
+// 弹出框标识
+const showPopUp = ref(false);
+// UserCardList向父组件Index传值
+const emit = defineEmits(['popUp','popUser'])
 /**
  * 弹出详细伙伴信息
  */
@@ -70,5 +91,9 @@ const popUpDetailedUserInfo = (user) => {
 }
 #contactMeIcon {
   font-size: 15px;
+}
+#myselfButton{
+  font-size: 15px;
+  margin-top: 8px;
 }
 </style>

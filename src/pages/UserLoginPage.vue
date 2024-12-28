@@ -75,7 +75,7 @@ const onSubmit = async () => {
     window.location.href = redirectUrl;
     showSuccessToast('登录成功');
   } else {
-    showFailToast('登录失败');
+    showFailToast(res.description ? `${res.description}` : '');
   }
 };
 

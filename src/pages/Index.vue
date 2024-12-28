@@ -7,7 +7,7 @@
   <van-highlight :keywords="keywords" :source-string="text"
                  v-if="!isMatchMode"
                  id="keywordsMatchModeFontSize"/>
-  <user-card-list @popUp="popUp" @pop-user = "popUser" :userList="userList" :userLoading="userLoading" />
+  <user-card-list @popUp="popUp" @pop-user="popUser" :userList="userList" :userLoading="userLoading" />
   <van-empty id="empty" v-if="!userList || userList.length < 1"
              image-size = 270px description="页面加载中 请稍候..."/>
   <!-- 底部弹出 -->

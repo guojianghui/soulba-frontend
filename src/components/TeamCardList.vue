@@ -58,16 +58,19 @@
         </div>
       </template>
       <template #footer>
+        <van-button v-if="team.hasJoin || currentUser?.userRole === 1" round type="success" size="small"
+                    @click="popUpCurrentTeamId(team)" class="operateTeamButton">查看成员
+        </van-button>
         <van-button v-if="!team.hasJoin && team.userId !== currentUser?.id" round type="success" size="small"
                     @click="preJoinTeam(team)" class="operateTeamButton">加入队伍
         </van-button>
-        <van-button v-if="team.userId === currentUser?.id" round type="primary" size="small"
+        <van-button v-if="team.userId === currentUser?.id || currentUser?.userRole === 1" round type="primary" size="small"
                     @click="toUpdateTeamPage(team.id)" class="operateTeamButton">更新队伍
         </van-button>
         <van-button v-if="team.hasJoin" round type="primary" size="small"
                     @click="doQuitTeam(team.id)" class="operateTeamButton">退出队伍
         </van-button>
-        <van-button v-if="team.userId === currentUser?.id" round type="danger" size="small"
+        <van-button v-if="team.userId === currentUser?.id || currentUser?.userRole === 1" round type="danger" size="small"
                     @click="preDisbandTeam(team.id)" id="disbandTeamButton" class="operateTeamButton">解散队伍
         </van-button>
       </template>
@@ -117,6 +120,21 @@ const props = withDefaults(defineProps<TeamCardListProps>(), {
 const joinTeamId = ref();
 const currentUser = ref();
 const disbandTeamId = ref();
+
+// 弹出框标识
+const showPopUp = ref(false);
+// 子组件TeamCardList向父组件UserTeamJoinPage、UserTeamLeadPage传值
+const emit = defineEmits(['popUpFlag','popTeamId', 'popTeamHasJoinNum'])
+/**
+ * 弹出要查看的队伍Id
+ */
+const popUpCurrentTeamId = (team: TeamType) => {
+  showPopUp.value = true;
+  emit('popUpFlag', showPopUp.value);
+  emit('popTeamId', team.id);
+  emit('popTeamHasJoinNum', team.hasJoinNum);
+  showPopUp.value = false;
+}
 
 // 获取当前用户
 onMounted(async () => {
