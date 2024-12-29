@@ -1,6 +1,6 @@
 <template>
   <div id="userTeamJoinPage">
-  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" @popTeamHasJoinNum="popTeamHasJoinNum" :teamList="teamList"/>
+  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" :teamList="teamList"/>
   <van-empty id="empty" v-if="teamList?.length < 1" description="你还没有加入队伍喔"/>
 </div>
   <!-- 顶部弹出队伍成员 -->
@@ -9,23 +9,12 @@
       @open="viewTeamUser(viewTeamId)"
       position="top"
       round
+      closeable
+      close-icon="clear"
       destroy-on-close="true"
       id="closeMemberList"
   >
-    <van-button plain
-                block
-                @click="closeMemberList"
-                type="primary"
-                id="closeMemberList"
-    >关闭成员列表</van-button>
     <user-card-list :userList="viewTeamUserList" :userLoading="userLoading"/>
-    <van-button plain
-                block
-                @click="closeMemberList"
-                type="primary"
-                id="closeMemberList"
-                v-if="teamHasJoinNum > 5"
-    >关闭成员列表</van-button>
   </van-popup>
 </template>
 <script setup lang="ts">
@@ -45,15 +34,11 @@ const userLoading = ref<boolean>(true);
 // 弹窗传值
 const showPopUpUserTeamJoinFlag = ref();
 const viewTeamId = ref();
-const teamHasJoinNum = ref();
 const popUpFlag = (data:any) => {
   showPopUpUserTeamJoinFlag.value = data;
 }
 const popTeamId = (dataTwo:any) => {
   viewTeamId.value = dataTwo;
-}
-const popTeamHasJoinNum = (dataThree:any) => {
-  teamHasJoinNum.value = dataThree;
 }
 
 const viewTeamUserList = ref([]);
@@ -77,11 +62,6 @@ const listTeam = async (val = '') => {
     showFailToast('我加入的队伍展示失败，请刷新重试');
   }
 };
-
-// 关闭队伍成员列表弹窗
-const closeMemberList = () => {
-  showPopUpUserTeamJoinFlag.value = false;
-}
 
 /**
  * 展示队伍成员
@@ -127,10 +107,5 @@ onMounted(() => {
 #empty {
   --van-empty-description-font-size: 21px;
   --van-empty-description-padding: 10px;
-}
-#closeMemberList {
-  font-size: 20px;
-  color: #f03f53;
-  --van-button-border-width: 1.5px;
 }
 </style>

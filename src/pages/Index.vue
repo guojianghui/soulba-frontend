@@ -15,6 +15,8 @@
       v-model:show="showPopUpIndex"
       @open="listUserTeam(showUser.id)"
       position="bottom"
+      closeable
+      close-icon="clear"
       @close="activeNamesToNull"
       round
       destroy-on-close="true"

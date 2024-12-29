@@ -27,7 +27,7 @@
     <van-tab title="加密队伍" name="secret" />
   </van-tabs>
   <div style="margin-bottom: 5px"/>
-  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" @popTeamHasJoinNum="popTeamHasJoinNum" :teamList="teamList" v-if="showTeamCard"/>
+  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" :teamList="teamList" v-if="showTeamCard"/>
   <van-empty id="empty"
              v-if="teamList?.length < 1"
              description="页面加载中 请稍候..."/>
@@ -41,23 +41,12 @@
       @open="viewTeamUser(viewTeamId)"
       position="top"
       round
+      closeable
+      close-icon="clear"
       destroy-on-close="true"
       id="closeMemberList"
   >
-    <van-button plain
-                block
-                @click="closeMemberList"
-                type="primary"
-                id="closeMemberList"
-    >关闭成员列表</van-button>
     <user-card-list :userList="viewTeamUserList" :userLoading="userLoading"/>
-    <van-button plain
-                block
-                @click="closeMemberList"
-                type="primary"
-                id="closeMemberList"
-                v-if="teamHasJoinNum > 5"
-    >关闭成员列表</van-button>
   </van-popup>
 </template>
 
@@ -82,15 +71,11 @@ const userLoading = ref<boolean>(true);
 // 弹窗传值
 const showPopUpUserTeamJoinFlag = ref();
 const viewTeamId = ref();
-const teamHasJoinNum = ref();
 const popUpFlag=(data:any) => {
   showPopUpUserTeamJoinFlag.value = data;
 }
 const popTeamId = (dataTwo:any) => {
   viewTeamId.value = dataTwo;
-}
-const popTeamHasJoinNum = (dataThree:any) => {
-  teamHasJoinNum.value = dataThree;
 }
 
 const viewTeamUserList = ref([]);
@@ -99,7 +84,7 @@ const viewTeamUserList = ref([]);
  * 标签页切换查询状态
  * @param name
  */
-const onTabChange = (name) => {
+const onTabChange = (name: string) => {
   // 公开队伍
   if(name === 'public') {
     listTeam('', 0);
@@ -107,11 +92,6 @@ const onTabChange = (name) => {
     // 加密队伍
     listTeam('', 2);
   }
-}
-
-// 关闭队伍成员列表弹窗
-const closeMemberList = () => {
-  showPopUpUserTeamJoinFlag.value = false;
 }
 
 /**
@@ -214,10 +194,5 @@ const viewTeamUser = async (viewTeamId: number) => {
   font-size: 17px;
   opacity: 78%;
   --van-button-border-width: 2px;
-}
-#closeMemberList {
-  font-size: 20px;
-  color: #f03f53;
-  --van-button-border-width: 1.5px;
 }
 </style>

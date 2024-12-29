@@ -1,6 +1,6 @@
 <template>
   <div id="userTeamLeadPage">
-  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" @popTeamHasJoinNum="popTeamHasJoinNum" :teamList="teamList"/>
+  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" :teamList="teamList"/>
   <van-empty id="empty" v-if="teamList?.length < 1" description="你没有领导任何队伍"/>
 </div>
   <!-- 顶部弹出队伍成员 -->
@@ -9,15 +9,12 @@
       @open="viewTeamUser(viewTeamId)"
       position="bottom"
       round
+      closeable
+      close-icon="clear"
+      close-on-click-overlay
       destroy-on-close="true"
       id="closeMemberList"
   >
-    <van-button plain
-                block
-                @click="closeMemberList"
-                type="primary"
-                id="closeMemberList"
-    >关闭成员列表</van-button>
     <user-card-list :userList="viewTeamUserList" :userLoading="userLoading"/>
   </van-popup>
 </template>
@@ -37,15 +34,11 @@ const userLoading = ref<boolean>(true);
 // 弹窗传值
 const showPopUpFlag = ref<boolean>(false);
 const viewTeamId = ref();
-const teamHasJoinNum = ref();
 const popUpFlag=(data:any) => {
   showPopUpFlag.value = data;
 }
 const popTeamId = (dataTwo:any) => {
   viewTeamId.value = dataTwo;
-}
-const popTeamHasJoinNum = (dataThree:any) => {
-  teamHasJoinNum.value = dataThree;
 }
 
 const viewTeamUserList = ref([]);
@@ -67,11 +60,6 @@ const listTeam = async (val = '') => {
     teamList.value = res.data;
   } else {}
 };
-
-// 关闭队伍成员列表弹窗
-const closeMemberList = () => {
-  showPopUpFlag.value = false;
-}
 
 /**
  * 展示队伍成员
@@ -117,10 +105,5 @@ onMounted(() => {
 #empty {
   --van-empty-description-font-size: 21px;
   --van-empty-description-padding: 10px;
-}
-#closeMemberList {
-  font-size: 20px;
-  color: #f03f53;
-  --van-button-border-width: 1.5px;
 }
 </style>
