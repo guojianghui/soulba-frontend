@@ -9,6 +9,7 @@ declare module 'vue' {
   export interface GlobalComponents {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    TeamCardFroViewMembersList: typeof import('./src/components/TeamCardFroViewMembersList.vue')['default']
     TeamCardList: typeof import('./src/components/TeamCardList.vue')['default']
     UserCardList: typeof import('./src/components/UserCardList.vue')['default']
     UserSearchCardList: typeof import('./src/components/UserSearchCardList.vue')['default']

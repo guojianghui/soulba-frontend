@@ -19,9 +19,19 @@
                     @click="popUpDetailedUserInfo(user)"
                     type="primary"
                     id="contactMeButton"
+                    v-if="user.id !== currentUser.id"
         >
           <van-icon name="fire-o" color="#EE0A24" id="contactMeIcon"/>
           了解我
+        </van-button>
+        <van-button plain
+                    round
+                    size="small"
+                    type="success"
+                    id="myselfButton"
+                    v-if="user.id === currentUser.id"
+        >
+          这个人是你自己
         </van-button>
       </template>
     </van-card>
@@ -55,6 +65,7 @@ onMounted (async () => {
 const showPopUp = ref(false);
 // UserCardList向父组件Index传值
 const emit = defineEmits(['popUp','popUser'])
+
 /**
  * 弹出详细伙伴信息
  */

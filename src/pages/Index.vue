@@ -64,14 +64,12 @@
         <template #title>
           <div><van-icon name="flag-o" /> Ta 加入的队伍：</div>
         </template>
-        <team-card-list :teamList="userJoinTeamList" />
+        <team-card-fro-view-members-list :team-list="userJoinTeamList" />
         <van-highlight v-if="userJoinTeamList.length < 1" :keywords="'Ta 还没有加入队伍'" :source-string="'Ta 还没有加入队伍'" id="userPopShow" />
       </van-collapse-item>
     </van-collapse>
   </van-popup>
 </template>
-
-
 <script setup lang="ts">
 
 import { ref, watchEffect } from "vue";
@@ -79,7 +77,7 @@ import myAxios from "../plugins/myAxios.ts";
 import {showSuccessToast, showToast} from "vant";
 import {showFailToast} from "vant";
 import UserCardList from "../components/UserCardList.vue";
-import TeamCardList from "../components/TeamCardList.vue";
+import TeamCardFroViewMembersList from "../components/TeamCardFroViewMembersList.vue";
 
 // 匹配模式变量
 const isMatchMode = ref<boolean>(false);
@@ -88,7 +86,7 @@ const userList = ref([]);
 const keywords = '默认推荐模式';
 const text = '默认推荐模式';
 
-// 弹窗传值
+// "了解我"按钮-弹窗传值
 const showPopUpIndex = ref();
 const showUser = ref();
 const popUp=(indexDataOne: any)=>{
@@ -237,6 +235,7 @@ const activeNamesToNull = () => {
   font-size: 17px;
   text-align: center;
   margin-top: 8px;
+  margin-bottom: 8px;
 }
 #userPopShow {
   font-size: 15px;
