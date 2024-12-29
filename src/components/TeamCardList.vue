@@ -123,7 +123,7 @@ const disbandTeamId = ref();
 
 // 弹出框标识
 const showPopUp = ref(false);
-// 子组件TeamCardList向父组件UserTeamJoinPage、UserTeamLeadPage传值
+// 子组件TeamCardList向父组件UserTeamJoinPage、UserTeamLeadPage、TeamPage传值
 const emit = defineEmits(['popUpFlag','popTeamId'])
 /**
  * 弹出要查看的队伍Id

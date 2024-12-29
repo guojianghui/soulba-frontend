@@ -14,7 +14,7 @@
       destroy-on-close="true"
       id="closeMemberList"
   >
-    <user-card-list :userList="viewTeamUserList" :userLoading="userLoading"/>
+    <user-card-list :userList="viewTeamUserList"/>
   </van-popup>
 </template>
 <script setup lang="ts">
@@ -29,7 +29,6 @@ import UserCardList from "../components/UserCardList.vue";
 // @ts-ignore
 const router = useRouter();
 const teamList = ref([]);
-const userLoading = ref<boolean>(true);
 
 // 弹窗传值
 const showPopUpUserTeamJoinFlag = ref();
@@ -68,7 +67,6 @@ const listTeam = async (val = '') => {
  * @param viewTeamId
  */
 const viewTeamUser = async (viewTeamId: number) => {
-  userLoading.value = true;
   let userListData;
   userListData = await myAxios.get('/user/team/members', {
     params: {
@@ -92,7 +90,6 @@ const viewTeamUser = async (viewTeamId: number) => {
     })
     viewTeamUserList.value = userListData;
   }
-  userLoading.value = false;
 }
 
 // 页面加载时触发一次 加载队伍数据

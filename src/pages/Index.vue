@@ -7,9 +7,7 @@
   <van-highlight :keywords="keywords" :source-string="text"
                  v-if="!isMatchMode"
                  id="keywordsMatchModeFontSize"/>
-  <user-card-list @popUp="popUp" @pop-user="popUser" :userList="userList" :userLoading="userLoading" />
-  <van-empty id="empty" v-if="!userList || userList.length < 1"
-             image-size = 270px description="页面加载中 请稍候..."/>
+  <user-card-list @popUp="popUp" @pop-user="popUser" :userList="userList" />
   <!-- 底部弹出 -->
   <van-popup
       v-model:show="showPopUpIndex"
@@ -87,18 +85,17 @@ import TeamCardList from "../components/TeamCardList.vue";
 const isMatchMode = ref<boolean>(false);
 
 const userList = ref([]);
-const userLoading = ref<boolean>(true);
 const keywords = '默认推荐模式';
 const text = '默认推荐模式';
 
 // 弹窗传值
 const showPopUpIndex = ref();
 const showUser = ref();
-const popUp=(data:any)=>{
-  showPopUpIndex.value = data;
+const popUp=(indexDataOne: any)=>{
+  showPopUpIndex.value = indexDataOne;
 }
-const popUser = (dataTwo:any) => {
-  showUser.value = dataTwo;
+const popUser = (indexDataTwo: any) => {
+  showUser.value = indexDataTwo;
   if(showUser.value.profile === null) {
     showUser.value.profile = '';
   }
@@ -118,7 +115,6 @@ const activeNames = ref<string>();
  * 加载数据
  */
 const loadData = async () => {
-  userLoading.value = true;
   let userListData;
   if(isMatchMode.value) {
     /**
@@ -167,7 +163,6 @@ const loadData = async () => {
     })
     userList.value = userListData;
   }
-  userLoading.value = false;
 }
 
 // 监听isMatchMode变化 => 调整匹配模式

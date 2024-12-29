@@ -46,7 +46,7 @@
       destroy-on-close="true"
       id="closeMemberList"
   >
-    <user-card-list :userList="viewTeamUserList" :userLoading="userLoading"/>
+    <user-card-list :userList="viewTeamUserList"/>
   </van-popup>
 </template>
 
@@ -67,7 +67,6 @@ const searchKeyText = ref('');
 const showTab = ref(true);
 const showTeamCard = ref(true);
 
-const userLoading = ref<boolean>(true);
 // 弹窗传值
 const showPopUpUserTeamJoinFlag = ref();
 const viewTeamId = ref();
@@ -153,7 +152,6 @@ const stopSearch = () => {
  * @param viewTeamId
  */
 const viewTeamUser = async (viewTeamId: number) => {
-  userLoading.value = true;
   let userListData;
   userListData = await myAxios.get('/user/team/members', {
     params: {
@@ -177,7 +175,6 @@ const viewTeamUser = async (viewTeamId: number) => {
     })
     viewTeamUserList.value = userListData;
   }
-  userLoading.value = false;
 }
 </script>
 
