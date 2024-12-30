@@ -1,5 +1,4 @@
 <template>
-
   <div id="teamAddPage">
     <van-form @submit="doAddTeam">
       <van-cell-group inset>
@@ -53,7 +52,7 @@
           </template>
         </van-field>
         <van-field
-            v-if="addTeamData.status === 2"
+            v-if="addTeamData.status === '2'"
             v-model="addTeamData.password"
             type="password"
             required
@@ -93,7 +92,7 @@ const initFormData = {
   "expireTime": null, // 默认不过期
   "maxNum": 3, // 默认最大人数3
   "password": "",
-  "status": 0, // 默认公开队伍
+  "status": '0', // 默认公开队伍
 }
 
 // 用户填写的创建队伍表单数据
@@ -107,7 +106,7 @@ const pickerValue = ref([]);
 // @ts-ignore
 const onConfirm = ({ selectedValues }) => {
   result.value = selectedValues.join('/');
-  initFormData.expireTime = selectedValues.join("-");
+  addTeamData.value.expireTime = selectedValues.join("-");
   pickerValue.value = selectedValues;
   showPicker.value = false;
 };
@@ -133,7 +132,7 @@ const doAddTeam = async () => {
   const postData = {
     ...addTeamData.value,
     status: Number(addTeamData.value.status),
-    expireTime: moment(initFormData.expireTime).format("YYYY-MM-DD"),
+    expireTime: moment(addTeamData.value.expireTime).format("YYYY-MM-DD"),
   }
   const res = await myAxios.post("/team/add", postData)
   // @ts-ignore

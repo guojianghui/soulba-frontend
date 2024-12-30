@@ -1,6 +1,6 @@
 <template>
   <div id="userTeamLeadPage">
-  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" :teamList="teamList"/>
+    <team-card-for-join-or-lead-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" :team-list="teamList" />
   <van-empty id="empty" v-if="teamList?.length < 1" description="你没有领导任何队伍"/>
 </div>
   <!-- 顶部弹出队伍成员 -->
@@ -83,12 +83,12 @@
 
 <script setup lang="ts">
 
-import TeamCardList from "../components/TeamCardList.vue";
 import {onMounted, ref} from "vue";
 import myAxios from "../plugins/myAxios.ts";
 import UserCardList from "../components/UserCardList.vue";
 import {showFailToast} from "vant";
 import TeamCardFroViewMembersList from "../components/TeamCardFroViewMembersList.vue";
+import TeamCardForJoinOrLeadList from "../components/TeamCardForJoinOrLeadList.vue";
 
 const teamList = ref([]);
 

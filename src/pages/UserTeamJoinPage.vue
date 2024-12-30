@@ -1,6 +1,6 @@
 <template>
   <div id="userTeamJoinPage">
-  <team-card-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" :teamList="teamList"/>
+    <team-card-for-join-or-lead-list @popUpFlag="popUpFlag" @pop-teamId="popTeamId" :team-list="teamList" />
   <van-empty id="empty" v-if="teamList?.length < 1" description="你还没有加入队伍喔"/>
 </div>
   <!-- 顶部弹出队伍成员 -->
@@ -88,6 +88,7 @@ import myAxios from "../plugins/myAxios.ts";
 import {showFailToast} from "vant";
 import UserCardList from "../components/UserCardList.vue";
 import TeamCardFroViewMembersList from "../components/TeamCardFroViewMembersList.vue";
+import TeamCardForJoinOrLeadList from "../components/TeamCardForJoinOrLeadList.vue";
 
 // @ts-ignore
 const router = useRouter();

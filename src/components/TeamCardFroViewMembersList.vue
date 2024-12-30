@@ -168,7 +168,14 @@ const doJoinTeam = async () => {
   // @ts-ignore
   if(res?.code === 0) {
     showSuccessToast('加入队伍成功');
-    location.reload();
+    // location.reload();
+    // 本地响应更新
+    const teamIndex = props.teamList.findIndex(t => t.id === joinTeamId.value);
+    if (teamIndex!== -1) {
+      props.teamList[teamIndex].hasJoin = true;
+      // @ts-ignore
+      props.teamList[teamIndex].hasJoinNum = props.teamList[teamIndex].hasJoinNum + 1;
+    }
   } else {
     // @ts-ignore
     showFailToast('加入队伍失败' + (res.description ? `${res.description}` : ''));
@@ -201,7 +208,14 @@ const doQuitTeam = async (id: number) => {
   // @ts-ignore
   if(res?.code === 0) {
     showSuccessToast('退出队伍成功');
-    location.reload();
+    // location.reload();
+    // 本地响应更新
+    const teamIndex = props.teamList.findIndex(team => team.id === id);
+    if (teamIndex!== - 1) {
+      props.teamList[teamIndex].hasJoin = false;
+      // @ts-ignore
+      props.teamList[teamIndex].hasJoinNum = props.teamList[teamIndex].hasJoinNum - 1;
+    }
   } else {
     // @ts-ignore
     showFailToast('退出队伍失败' + (res.description ? `${res.description}` : ''));
