@@ -21,7 +21,7 @@
   <div v-if="activeIds.length === 0" id="selectTags">丰富标签从而找到更多伙伴</div>
   <van-row gutter="10" style="padding: 8px">
     <van-col v-for="tag in activeIds">
-      <van-tag closeable size="medium" type="primary" @close="doClose(tag)">
+      <van-tag closeable size="medium" type="primary" @close="doClose(tag)" id="showTags">
         {{ tag }}
       </van-tag>
     </van-col>
@@ -220,6 +220,7 @@ const onAdd = () => {
  */
 const doUpdateMyTag = async () => {
   const res = await MyAxios.post('/user/tag/update', activeIds.value);
+  // @ts-ignore
   if(res.code === 0) {
     showSuccessToast('更新标签成功');
     router.back();
@@ -246,5 +247,8 @@ const doUpdateMyTag = async () => {
 #updateTagsTwoButton {
   display: flex;
   justify-content: center;
+}
+#showTags {
+  margin-bottom: 7px;
 }
 </style>

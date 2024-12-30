@@ -113,7 +113,7 @@ const activeNames = ref<string>();
  * 加载数据
  */
 const loadData = async () => {
-  let userListData;
+  let userListData = null;
   if(isMatchMode.value) {
     /**
      * 匹配推荐伙伴

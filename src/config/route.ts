@@ -3,7 +3,7 @@
 // @ts-ignore
 import Index from "../pages/Index.vue";
 // @ts-ignore
-import Team from "../pages/TeamPage.vue";
+import TeamPage from "../pages/TeamPage.vue";
 import UserPage from "../pages/UserPage.vue";
 import UserUpdatePage from "../pages/UserUpdatePage.vue";
 // @ts-ignore
@@ -32,7 +32,7 @@ import UpdateTagsPage from "../pages/UpdateTagsPage.vue";
 
 const routes = [
     { path: '/', title: '欢迎来到伙伴匹配系统', component: Index },
-    { path: '/team', title: '与伙伴组队', component: Team },
+    { path: '/team', title: '与伙伴组队', component: TeamPage },
     { path: '/team/add', title: '创建新队伍', component: TeamAddPage },
     { path: '/team/update', title: '更新我的队伍', component: TeamUpdatePage },
     { path: '/user', title: '我的个人信息', component: UserPage},

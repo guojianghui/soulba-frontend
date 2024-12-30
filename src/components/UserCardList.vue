@@ -19,7 +19,7 @@
                     @click="popUpDetailedUserInfo(user)"
                     type="primary"
                     id="contactMeButton"
-                    v-if="user.id !== currentUser.id"
+                    v-if="user.id !== currentUser?.id"
         >
           <van-icon name="fire-o" color="#EE0A24" id="contactMeIcon"/>
           了解我
@@ -29,7 +29,7 @@
                     size="small"
                     type="success"
                     id="myselfButton"
-                    v-if="user.id === currentUser.id"
+                    v-if="user.id === currentUser?.id"
         >
           这个人是你自己
         </van-button>

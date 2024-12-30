@@ -58,7 +58,7 @@ const onSubmit = async () => {
     return;
   }
   const res = await myAxios.post('/user/update', {
-    'id': currentUser.id,
+    'id': currentUser?.id,
     [editUser.value.editKey]: editUser.value.currentValue,
   })
   console.log(res, '更新请求');
